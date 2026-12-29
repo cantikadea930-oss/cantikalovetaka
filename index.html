@@ -5,57 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Buat Pacar Aku 💌</title>
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#dbeafe,#e0e7ff);font-family:Georgia,serif;padding:20px;box-sizing:border-box}
-.card{background:white;max-width:380px;width:100%;text-align:center;padding:40px 28px;border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#bfdbfe,#ddd6fe,#fbcfe8);background-size:200% 200%;animation:bg 8s ease infinite;font-family:Georgia,serif;padding:20px;overflow:hidden}
+@keyframes bg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.heart{position:fixed;bottom:-40px;font-size:22px;animation:float 7s linear infinite;opacity:.7;pointer-events:none}
+@keyframes float{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+.card{background:rgba(255,255,255,.92);max-width:380px;width:100%;text-align:center;padding:40px 28px;border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.15);position:relative;z-index:2}
 h1{color:#1e3a8a;font-size:38px;margin:0 0 14px}
 p{color:#1e3a8a;font-size:18px;line-height:1.6}
-.emoji{font-size:70px;margin:10px 0}
+.emoji{font-size:72px;margin:10px 0;animation:bounce 1.6s ease infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px) scale(1.05)}}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
-.gallery img{width:100%;height:150px;object-fit:cover;border-radius:16px}
-button{background:#2563eb;color:white;border:0;padding:16px 28px;border-radius:999px;font-size:17px;cursor:pointer;width:100%;margin-top:14px}
+.gallery img{width:100%;height:150px;object-fit:cover;border-radius:16px;animation:pop .6s ease both}
+.gallery img:nth-child(2){animation-delay:.15s}.gallery img:nth-child(3){animation-delay:.3s}.gallery img:nth-child(4){animation-delay:.45s}
+@keyframes pop{from{opacity:0;transform:scale(.8) rotate(-3deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+button{background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;border:0;padding:16px 28px;border-radius:999px;font-size:17px;cursor:pointer;width:100%;margin-top:14px;box-shadow:0 10px 25px rgba(37,99,235,.35)}
+button:active{transform:scale(.97)}
 .page{display:none}
-.page.active{display:block}
+.page.active{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.confetti{position:fixed;top:-10px;width:10px;height:16px;z-index:3;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style>
 </head>
 <body>
 <div class="card">
-
 <div class="page active" id="p1">
 <div class="emoji">💌</div>
 <h1>Ada Surat Buat Kamu</h1>
 <p>Klik tombol di bawah ya</p>
-<button onclick="nextPage(2)">Buka Suratnya</button>
+<button onclick="nextPage(2)">Buka Suratnya ✨</button>
 </div>
-
 <div class="page" id="p2">
+<div class="emoji">🎉</div>
 <h1>Selamat Ulang Tahun</h1>
 <p>Terima kasih sudah hadir dan bikin hari-hariku jadi lebih berwarna.</p>
 <button onclick="nextPage(3)">Lanjut</button>
 </div>
-
 <div class="page" id="p3">
 <h1>Buat Pacar Aku</h1>
 <div class="gallery">
-<img src="foto1.jpeg">
-<img src="foto2.jpeg">
-<img src="foto3.jpeg">
-<img src="foto4.jpeg">
+<img src="foto1.jpeg"><img src="foto2.jpeg">
+<img src="foto3.jpeg"><img src="foto4.jpeg">
 </div>
-<button onclick="nextPage(4)">Kejutan Terakhir</button>
+<button onclick="nextPage(4);confetti()">Kejutan Terakhir</button>
 </div>
-
 <div class="page" id="p4">
 <div class="emoji">🎂</div>
 <h1>Semoga Sehat Selalu</h1>
 <p>Semoga tahun ini semua hal baik datang ke kamu ❤️</p>
 </div>
-
 </div>
 <script>
-function nextPage(n){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById('p'+n).classList.add('active');
-}
+function nextPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p'+n).classList.add('active')}
+for(let i=0;i<18;i++){let h=document.createElement('div');h.className='heart';h.textContent=['💙','✨','💜','🤍'][i%4];h.style.left=Math.random()*100+'vw';h.style.animationDelay=Math.random()*7+'s';document.body.appendChild(h)}
+function confetti(){for(let i=0;i<80;i++){let c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#2563eb','#7c3aed','#ec4899','#facc15'][i%4];c.style.animationDelay=Math.random()+'s';document.body.appendChild(c)}}
 </script>
 </body>
 </html>
