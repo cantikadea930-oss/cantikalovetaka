@@ -1,0 +1,136 @@
+Ini, copy semuanya buat file `index.html` ya:
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+<style>
+*{box-sizing:border-box;font-family:Georgia,serif}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#fff1f2,#fce7f3,#e0e7ff);display:flex;align-items:center;justify-content:center;padding:20px;color:#831843}
+.card{background:rgba(255,255,255,.75);backdrop-filter:blur(12px);border-radius:28px;padding:32px 24px;max-width:430px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(219,39,119,.2)}
+h1{font-size:38px;margin:8px 0}
+button{background:#ec4899;color:white;border:0;padding:13px 24px;border-radius:999px;font-size:16px;cursor:pointer;margin-top:18px}
+button:active{transform:scale(.97)}
+.hidden{display:none}
+.cake{font-size:76px;animation:bounce 1.2s infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+.meter{height:22px;background:#fce7f3;border-radius:999px;overflow:hidden;margin:20px 0}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#f472b6,#ec4899);transition:width .3s}
+.board{display:grid;grid-template-columns:repeat(3,74px);gap:8px;justify-content:center;margin:20px 0}
+.cell{height:74px;background:white;border-radius:16px;font-size:34px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.gallery img{width:100%;height:130px;object-fit:cover;border-radius:18px;transform:rotate(-2deg)}
+.gallery img:nth-child(even){transform:rotate(2deg)}
+#typed{min-height:110px;line-height:1.7;text-align:left}
+.confetti{position:fixed;top:-10px;font-size:22px;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="card">
+  <section id="s1">
+    <div class="cake">🎂</div>
+    <p>ada sesuatu buat kamu</p>
+    <h1>Happy Birthday,<br>Cantika!</h1>
+    <p>Klik tombolnya pelan-pelan ya, ada beberapa kejutan kecil.</p>
+    <button onclick="next(2)">Buka 🎁</button>
+  </section>
+
+  <section id="s2" class="hidden">
+    <h1>Birthday Meter</h1>
+    <p>Seberapa spesial hari ini?</p>
+    <div class="meter"><div class="fill" id="fill"></div></div>
+    <h2 id="percent">0%</h2>
+    <button onclick="fillMeter()">Tekan Terus ✨</button><br>
+    <button id="next2" class="hidden" onclick="next(3)">Lanjut</button>
+  </section>
+
+  <section id="s3" class="hidden">
+    <h1>Tic-Tac-Toe</h1>
+    <p>Kamu ❤️, aku ⭐. Menang atau seri, tetap lanjut kok.</p>
+    <div class="board" id="board"></div>
+    <p id="status">Giliran kamu</p>
+    <button onclick="next(4)">Lanjut Aja</button>
+  </section>
+
+  <section id="s4" class="hidden">
+    <h1>Buat Cantika 💌</h1>
+    <p id="typed"></p>
+    <button onclick="next(5);party()">Kejutan Terakhir</button>
+  </section>
+
+  <section id="s5" class="hidden">
+    <div class="cake">🎉</div>
+    <h1>Happy Birthday!</h1>
+    <p>Semoga tahun ini sehat, bahagia, dan semua rencana baikmu dimudahkan.</p>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500" alt="kucing lucu">
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=500" alt="kue ulang tahun">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=500" alt="balon pesta">
+      <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=500" alt="bunga">
+    </div>
+    <p><b>cantikalovetaka</b></p>
+  </section>
+</div>
+
+<script>
+let current=1, meter=0;
+function next(n){
+  document.getElementById('s'+current).classList.add('hidden');
+  current=n;
+  document.getElementById('s'+current).classList.remove('hidden');
+  if(n===4) typeText();
+}
+function fillMeter(){
+  meter=Math.min(100,meter+10);
+  document.getElementById('fill').style.width=meter+'%';
+  document.getElementById('percent').textContent=meter+'%';
+  if(meter===100){
+    document.getElementById('percent').textContent='100% spesial!';
+    document.getElementById('next2').classList.remove('hidden');
+    party();
+  }
+}
+const boardEl=document.getElementById('board');
+let cells=Array(9).fill('');
+function draw(){
+  boardEl.innerHTML='';
+  cells.forEach((v,i)=>{
+    let d=document.createElement('div');
+    d.className='cell';d.textContent=v;
+    d.onclick=()=>{
+      if(cells[i])return;
+      cells[i]='❤️';
+      let empty=cells.map((x,j)=>x?'':j).filter(x=>x!=='');
+      if(empty.length)cells[empty[Math.floor(Math.random()*empty.length)]]='⭐';
+      draw();
+    };
+    boardEl.appendChild(d);
+  });
+}
+draw();
+const message="Selamat ulang tahun, Cantika. Terima kasih sudah jadi orang yang menyenangkan dan bikin banyak hari terasa lebih ringan. Semoga di usia baru ini kamu makin sehat, makin percaya diri, dan dikelilingi orang-orang baik. Selamat merayakan harimu!";
+let typedDone=false;
+function typeText(){
+  if(typedDone)return;typedDone=true;let i=0;
+  let timer=setInterval(()=>{
+    document.getElementById('typed').textContent+=message[i++];
+    if(i>=message.length)clearInterval(timer);
+  },35);
+}
+function party(){
+  for(let i=0;i<50;i++){
+    let c=document.createElement('div');
+    c.className='confetti';
+    c.textContent=['🎉','✨','🌸','🎈'][i%4];
+    c.style.left=Math.random()*100+'vw';
+    c.style.animationDelay=(Math.random())+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+</script>
+</body>
+</html>
+Udah ke-copy belum?
